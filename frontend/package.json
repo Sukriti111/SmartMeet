@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "smartmeet-frontend",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -7,15 +7,20 @@
     "@emotion/styled": "^11.11.0",
     "@mui/icons-material": "^5.15.4",
     "@mui/material": "^5.15.4",
+    "@react-oauth/google": "^0.13.4",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.6.5",
+    "buffer": "^6.0.3",
     "http-status": "^1.7.3",
+    "jwt-decode": "^4.0.0",
+    "process": "^0.11.10",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.21.1",
     "react-scripts": "5.0.1",
+    "simple-peer": "^9.11.1",
     "socket.io-client": "^4.7.3",
     "web-vitals": "^2.1.4"
   },

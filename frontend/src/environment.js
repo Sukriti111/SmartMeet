@@ -1,8 +1,19 @@
-let IS_PROD = true;
-const server = IS_PROD ?
-    "https://apnacollegebackend.onrender.com" :
+// Automatically detect correct backend URL
 
-    "http://localhost:8000"
+const getServerURL = () => {
+  if (process.env.REACT_APP_BACKEND_URL) {
+    return process.env.REACT_APP_BACKEND_URL;
+  }
+  
+  const { protocol, hostname } = window.location;
 
+  if (hostname === "localhost") {
+    return "http://localhost:8000";
+  }
+
+  return `${protocol}//${hostname}:8000`;
+};
+
+const server = getServerURL();
 
 export default server;

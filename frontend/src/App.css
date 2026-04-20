@@ -1,96 +1,151 @@
-.landingPageContainer {
-  width: 100vw;
-  height: 100vh;
-  background: url("/public/background.png");
-  background-repeat: no-repeat;
-  background-size: cover;
-  color: white;
+:root {
+  --deep-navy: #0b1120;
+  --slate-blue: #1e293b;
+  --soft-slate: #334155;
+  --dusty-mauve: #4f46e5;
+  --dusty-mauve-hover: #4338ca;
+  --warm-beige: #f8fafc;
+  --muted-text: #cbd5e1;
+  --body-bg: radial-gradient(130% 130% at 50% 0%, #162032 0%, #060913 100%);
+  --panel-bg: rgba(15, 23, 42, 0.5);
+  --border-color: rgba(255, 255, 255, 0.08);
+
+  /* Refined Shadows */
+  --shadow-strong: 0 40px 100px -10px rgba(0, 0, 0, 0.7), 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 20px 50px -10px rgba(0, 0, 0, 0.5), 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+
+  --input-bg: rgba(0, 0, 0, 0.25);
+  --my-message: #4f46e5;
+  --my-message-text: #ffffff;
+  --guest-message: #1e293b;
+  --guest-message-text: #f8fafc;
+  --header-bg: rgba(11, 17, 32, 0.7);
+  --layer-bg: rgba(255, 255, 255, 0.03);
+
+  /* Action Box Styling */
+  --action-bg: linear-gradient(150deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.7) 100%);
+  --action-border: rgba(255, 255, 255, 0.08); /* slightly softer */
+  --action-shadow: 0 50px 120px -15px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  --action-glow: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+
+  /* Video Tile Styling */
+  --tile-bg: linear-gradient(160deg, #1e293b 0%, #0b1120 100%);
+  --tile-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  --tile-shadow-hover: 0 40px 80px -15px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.12);
+  --tile-border: rgba(255, 255, 255, 0.06);
+  --tile-border-hover: rgba(255, 255, 255, 0.12);
+
+  /* Overlays */
+  --overlay-gradient: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+  --name-bg: rgba(255, 255, 255, 0.08); /* more glass */
+  --name-color: #ffffff;
+  --name-border: 1px solid rgba(255, 255, 255, 0.08);
+  
+  /* Polish vars */
+  --glow-bg: radial-gradient(circle at center, rgba(79, 70, 229, 0.15) 0%, transparent 65%);
+  --active-speaker-glow: 0 0 0 1px rgba(74, 222, 128, 0.4), 0 0 24px 4px rgba(74, 222, 128, 0.15), inset 0 0 0 1px rgba(74, 222, 128, 0.3);
 }
 
-.landingPageContainer nav {
-  padding-inline: 1.2rem;
-  padding-block: 1.6rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+:root[data-theme="light"] {
+  --deep-navy: #ffffff;
+  --slate-blue: #f1f5f9;
+  --soft-slate: #cbd5e1;
+  --dusty-mauve: #4f46e5;
+  --dusty-mauve-hover: #4338ca;
+  --warm-beige: #0f172a;
+  --muted-text: #64748b; /* polished for better contrast */
+  --body-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --panel-bg: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(15, 23, 42, 0.06);
 
+  /* Refined Shadows */
+  --shadow-strong: 0 40px 100px -10px rgba(15, 23, 42, 0.1), 0 20px 40px -10px rgba(15, 23, 42, 0.05);
+  --shadow-soft: 0 20px 50px -10px rgba(15, 23, 42, 0.08), 0 10px 20px -5px rgba(15, 23, 42, 0.04);
+
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --my-message: #4f46e5;
+  --my-message-text: #ffffff;
+  --guest-message: #f1f5f9;
+  --guest-message-text: #0f172a;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --layer-bg: rgba(0, 0, 0, 0.02);
+
+  /* Action Box Styling */
+  --action-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.85) 100%);
+  --action-border: rgba(15, 23, 42, 0.06);
+  --action-shadow: 0 50px 120px -15px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+  --action-glow: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+
+  /* Video Tile Styling */
+  --tile-bg: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  --tile-shadow: 0 30px 60px -15px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 1);
+  --tile-shadow-hover: 0 40px 80px -15px rgba(15, 23, 42, 0.12), inset 0 1px 2px rgba(255, 255, 255, 1);
+  --tile-border: rgba(15, 23, 42, 0.05);
+  --tile-border-hover: rgba(15, 23, 42, 0.1);
+
+  /* Overlays */
+  --overlay-gradient: linear-gradient(to top, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.02) 60%, transparent 100%);
+  --name-bg: rgba(255, 255, 255, 0.3);
+  --name-color: #0f172a;
+  --name-border: 1px solid rgba(255, 255, 255, 0.5);
+
+  /* Polish vars */
+  --glow-bg: radial-gradient(circle at center, rgba(79, 70, 229, 0.06) 0%, transparent 65%);
+  --active-speaker-glow: 0 0 0 1px rgba(74, 222, 128, 0.6), 0 0 24px 6px rgba(74, 222, 128, 0.2), inset 0 0 0 1px rgba(74, 222, 128, 0.4);
 }
 
-.landingPageContainer nav h2 {
-  font-size: 1.8rem;
-  font-weight: 500;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.landingPageContainer nav .navlist {
-  display: flex;
-  gap: 1.6rem;
+body {
+  background: var(--body-bg);
+  color: var(--warm-beige);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* animation in page */
+.App {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Global button styling */
+button, .global-btn {
+  font-family: inherit;
+  border: none;
   cursor: pointer;
-
+  border-radius: 12px;
+  padding: 10px 24px;
+  font-weight: 600;
+  transition: 0.2s ease;
 }
 
-.landingMainContainer {
-  display: flex;
-  justify-content: space-between;
-  padding-inline: 3rem;
-  height: 80vh;
-  align-items: center;
+button:hover, .global-btn:hover {
+  opacity: 0.9;
 }
 
-.landingMainContainer>div:nth-child(1) {
-  font-size: 2.2rem;
-}
-
-.landingMainContainer>div:nth-child(1) div[role='button'] {
-  background: #D97500;
-  width: fit-content;
-  padding: 1rem;
-  border-radius: 20px;
-  margin-top: 1.9rem;
-}
-
-.landingMainContainer>div:nth-child(1) div[role='button'] a {
+/* Global link reset */
+a {
   text-decoration: none;
-  color: white;
-  font-size: 1.7rem;
+  color: inherit;
 }
-
-.landingMainContainer>div:nth-child(2) img {
-  height: 70vh;
-  width: auto;
+html {
+  scroll-behavior: smooth;
 }
-
-.navBar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 20px;
-  text-align: center;
-
-}
-.meetContainer {
-  display: flex;
-  padding-inline: 20px;
-  height: 80vh;
-  gap: 10vw;
-  justify-content: center;
-}
-
-
-
-.leftPanel {
-  height: 100%;
-  display: flex;
-  align-items: center;
-
-}
-
-.rightPanel {
-  display: flex;
-  align-items: center;
-}
-
-.rightPanel > img {
-  width: 30vw;
-  height: auto;
-  border-radius: 20px;
+body {
+  overflow-x: hidden;
 }
