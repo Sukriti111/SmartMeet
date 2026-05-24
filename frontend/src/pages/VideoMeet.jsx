@@ -157,7 +157,6 @@ export default function VideoMeet() {
              setInterimTranscript("");
          }
 
-         // Auto-restart if it was enabled and audio is still on
          if (isTranscriptActiveRef.current && audioEnabledRef.current && recognitionRef.current) {
              setTimeout(() => {
                  try {
@@ -531,8 +530,7 @@ export default function VideoMeet() {
                 chatMessages: finalMessages,
                 spokenTranscripts: finalSpoken
             });
-            console.log("[Transcript DEBUG] Summary/generate POST successful.");
-            
+            console.log("Summary generation successfull");
             
             spokenTranscriptsRef.current = [];
             interimTranscriptRef.current = "";

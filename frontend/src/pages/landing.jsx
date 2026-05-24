@@ -100,7 +100,7 @@ export default function Landing() {
             </h1>
           )}
           <p>
-            SmartMeet makes it effortless to start conversations, share ideas, and stay connected — without distractions.
+            SmartMeet makes it effortless to start conversations, share ideas, and stay connected without distractions.
           </p>
 
           <div className={styles.heroButtons} style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>

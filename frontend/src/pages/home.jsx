@@ -116,7 +116,7 @@ function HomeComponent() {
                         </h1>
                     )}
                     <p className={styles.heroSubtext}>
-                        SmartMeet makes it effortless to start conversations, share ideas, and stay connected — without distractions.
+                        SmartMeet makes it effortless to start conversations, share ideas, and stay connected without distractions.
                     </p>
 
                     <div className={styles.actionBox}>
